@@ -1,0 +1,19 @@
+# Maven
+/target/
+
+# Java
+*.class
+
+# NetBeans
+/nbproject/private/
+/build/
+/dist/
+nbactions.xml
+nb-configuration.xml
+
+# IDEs (por compatibilidad)
+.idea/
+.vscode/
+
+# Logs
+*.log

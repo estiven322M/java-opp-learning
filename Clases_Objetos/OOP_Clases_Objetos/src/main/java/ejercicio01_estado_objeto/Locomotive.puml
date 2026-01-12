@@ -1,0 +1,87 @@
+@startuml
+
+class Locomotive {
+
+  - manufacturer : String
+  - yearManufacture : int
+  - power : int
+  - energySource : EnergySource
+  - serviceCategory : ServiceCategory
+  - numCars : int
+  - totalCapacity : int
+  - color : Color
+
+  - {static} currentSpeed : double
+  - {static} {readOnly} maxSpeed : double
+
+  + Locomotive()
+  + Locomotive(
+      manufacturer : String,
+      yearManufacture : int,
+      power : int,
+      energySource : EnergySource,
+      serviceCategory : ServiceCategory,
+      numCars : int,
+      totalCapacity : int,
+      color : Color
+    )
+
+  + getManufacturer() : String
+  + setManufacturer(manufacturer : String) : void
+
+  + getYearManufacture() : int
+  + setYearManufacture(yearManufacture : int) : void
+
+  + getPower() : int
+  + setPower(power : int) : void
+
+  + getMaxSpeed() : double
+
+  + getEnergySource() : EnergySource
+  + setEnergySource(energySource : EnergySource) : void
+
+  + getServiceCategory() : ServiceCategory
+  + setServiceCategory(serviceCategory : ServiceCategory) : void
+
+  + getNumCars() : int
+  + setNumCars(numCars : int) : void
+
+  + getTotalCapacity() : int
+  + setTotalCapacity(totalCapacity : int) : void
+
+  + getColor() : Color
+  + setColor(color : Color) : void
+
+  + getCurrentSpeed() : double
+  + accelerate(amount : double) : void
+  + decelerate(amount : double) : void
+  + breake() : void
+  + calculateArrivalTime(distance : double) : double
+  + print() : void
+}
+
+enum EnergySource {
+  DIESEL
+  ELECTRIC
+  HYBRID
+}
+
+enum ServiceCategory {
+  PASSENGER
+  FREIGHT
+  MIXED
+}
+
+enum Color {
+  RED
+  BLUE
+  BLACK
+  WHITE
+}
+
+Locomotive --> EnergySource
+Locomotive --> ServiceCategory
+Locomotive --> Color
+
+@enduml
+
